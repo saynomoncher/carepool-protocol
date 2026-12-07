@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePool Protocol — Not Health Insurance. Health Assurance.</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            canvas: '#faf8fc',
+            mist: '#f2f5f8',
+            surface: '#ffffff',
+            surface2: '#f4f7f9',
+            line: '#dfe6ec',
+            ink: '#15252e',
+            muted: '#526673',
+            tealbrand: '#7c5ce6',
+            tealhover: '#6746d4',
+            carepink: '#d94fc0',
+            carepurple: '#8e5ec7',
+            careteal: '#306475',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #faf8fc;
+      color: #15252e;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(55% 55% at 12% 12%, rgba(234, 102, 211, 0.14), transparent 70%),
+        radial-gradient(55% 55% at 88% 14%, rgba(98, 196, 248, 0.18), transparent 70%),
+        radial-gradient(50% 45% at 50% 85%, rgba(168, 119, 213, 0.10), transparent 70%),
+        linear-gradient(180deg, #fcfaff 0%, #f5f7fa 100%);
+    }
+    .care-grad-bg {
+      background: linear-gradient(135deg, #ea66d3 0%, #a877d5 52%, #306475 100%);
+    }
+    .care-grad-text {
+      background: linear-gradient(115deg, #6a5ae0 0%, #a855d8 52%, #e056c2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .prompt-box:focus-within {
+      border-color: #7c5ce6;
+      box-shadow: 0 0 0 3px rgba(124, 92, 230, 0.14);
+    }
+    .cta-pill {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 48% at 50% 6%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 58%, transparent 74%),
+        linear-gradient(165deg, #a78bfa 0%, #8661ec 46%, #d865cf 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      text-shadow: 0 1px 2px rgba(68, 32, 128, 0.28);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.78),
+        inset 0 -4px 8px rgba(92, 42, 166, 0.36),
+        inset 0 0 12px rgba(255, 255, 255, 0.22),
+        0 9px 22px rgba(134, 97, 236, 0.30),
+        0 2px 5px rgba(134, 97, 236, 0.18);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .cta-pill::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 7%;
+      right: 7%;
+      height: 44%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.0) 100%);
+      pointer-events: none;
+    }
+    .cta-pill:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 8px rgba(92, 42, 166, 0.32),
+        inset 0 0 14px rgba(255, 255, 255, 0.28),
+        0 12px 26px rgba(134, 97, 236, 0.36),
+        0 3px 6px rgba(134, 97, 236, 0.20);
+    }
+    .cta-pill:active {
+      transform: translateY(0.5px) scale(0.985);
+    }
+    .bubble-soft {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.2) 65%, transparent 80%),
+        linear-gradient(180deg, #ffffff 0%, #f3efff 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(124, 92, 230, 0.12),
+        0 4px 12px rgba(30, 41, 59, 0.07);
+      transition: all 0.16s ease;
+    }
+    .bubble-soft:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(124, 92, 230, 0.16),
+        0 6px 16px rgba(124, 92, 230, 0.14);
+    }
+    .chip-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f2fd 100%);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(124, 92, 230, 0.09),
+        0 2px 6px rgba(30, 41, 59, 0.05);
+      transition: all 0.16s ease;
+    }
+    .chip-btn:hover {
+      border-color: #9f85f2;
+      background: linear-gradient(180deg, #ffffff 0%, #eee7ff 100%);
+      color: #15252e;
+      transform: translateY(-1px);
+    }
+    .sparkle-badge {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95), rgba(234, 102, 211, 0.20) 55%, rgba(168, 119, 213, 0.28) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(134, 97, 236, 0.22),
+        0 3px 8px rgba(134, 97, 236, 0.16);
+    }
+    .fade-in {
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="range"] {
+      accent-color: #7c5ce6;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 w-[calc(100%-2rem)] max-w-sm flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <svg width="32" height="32" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CarePool Emblem">
+          <defs>
+            <linearGradient id="cp-nav-grad" x1="20" y1="15" x2="180" y2="190" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ea66d3"/>
+              <stop offset="52%" stop-color="#a877d5"/>
+              <stop offset="100%" stop-color="#306475"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="188" height="188" rx="44" fill="#ffffff" stroke="url(#cp-nav-grad)" stroke-width="6" stroke-opacity="0.55"/>
+          <path d="M 52 50 C 66 15, 134 15, 148 50" fill="none" stroke="url(#cp-nav-grad)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 62 52 C 74 25, 126 25, 138 52" fill="none" stroke="url(#cp-nav-grad)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="65" cy="68" r="12" fill="#ffffff" stroke="url(#cp-nav-grad)" stroke-width="6"/>
+          <circle cx="135" cy="68" r="12" fill="#ffffff" stroke="url(#cp-nav-grad)" stroke-width="6"/>
+          <path d="M 46 86 C 38 116, 56 156, 100 180 C 144 156, 162 116, 154 86" fill="none" stroke="url(#cp-nav-grad)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 46 86 C 66 74, 114 74, 152 96" fill="none" stroke="url(#cp-nav-grad)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 154 86 C 134 74, 86 74, 48 96" fill="none" stroke="url(#cp-nav-grad)" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="100" y1="106" x2="100" y2="160" stroke="url(#cp-nav-grad)" stroke-width="6.5" stroke-linecap="round"/>
+        </svg>
+        <span class="text-[18px] font-extrabold tracking-[0.12em] text-tealbrand uppercase">CAREPOOL</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#rules" class="hover:text-ink transition">How It Works</a>
+        <a href="#sandbox" class="hover:text-ink transition">Live Demo</a>
+        <a href="#tiers" class="hover:text-ink transition">Tiers</a>
+        <a href="#waitlist" class="hover:text-ink transition">Pilot Waitlist</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#waitlist" class="cta-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm">
+          Join Pilot
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-surface2 border border-line text-ink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-white px-4 py-3 space-y-2 text-sm shadow-md">
+      <a href="#rules" class="mobile-nav-link block py-1.5 text-muted hover:text-ink">How It Works</a>
+      <a href="#sandbox" class="mobile-nav-link block py-1.5 text-muted hover:text-ink">Live Triage Demo</a>
+      <a href="#tiers" class="mobile-nav-link block py-1.5 text-muted hover:text-ink">Membership Tiers</a>
+      <a href="#waitlist" class="mobile-nav-link block py-1.5 text-tealbrand font-semibold">Join Pilot Waitlist</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="top" class="hero-glow border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Pitch -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-line text-xs font-medium text-ink shadow-xs mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Closed Pilot Forming &bull; Not Insurance, Health Assurance
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.1] mb-5">
+          Mutual-aid medical relief, <span class="care-grad-text">paid straight to the hospital.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed mb-7 max-w-xl">
+          Pool $5/month with your community. Zero-Knowledge AI strips your personal data, ranks urgent bills objectively, and settles directly to verified medical billing portals.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-8">
+          <a href="#waitlist" class="cta-pill px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base shadow-sm">
+            Pledge for the Pilot
+          </a>
+          <a href="#sandbox" class="bubble-soft px-6 py-3.5 rounded-full border border-[#dfd7f7] text-sm sm:text-base font-medium text-ink hover:border-tealbrand">
+            Try Live Triage Demo
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-5 border-t border-line max-w-md">
+          <div>
+            <div class="text-xl font-bold text-ink">80 / 20</div>
+            <div class="text-xs text-muted">National / Circle split</div>
+          </div>
+          <div>
+            <div class="text-xl font-bold text-tealbrand">$500 Cap</div>
+            <div class="text-xs text-muted">Whale-bill protection</div>
+          </div>
+          <div>
+            <div class="text-xl font-bold text-emerald-600">0% PII</div>
+            <div class="text-xs text-muted">ZK-redacted claims</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Warm Stash-Inspired Interactive Pool Mix Widget -->
+      <div class="lg:col-span-6">
+        <div class="rounded-3xl bg-white/95 backdrop-blur-sm border border-line p-5 sm:p-6 shadow-xl shadow-slate-900/5">
+          <div class="mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-1">Create your care assurance mix.</h2>
+            <p class="text-xs sm:text-sm text-muted">Tell us what health gap worries you most. We'll match a mutual-aid circle and tier.</p>
+          </div>
+
+          <div class="prompt-box rounded-2xl bg-[#f7f9fb] border border-[#d6e0e6] p-3.5 mb-3.5 transition-all">
+            <div class="flex items-start gap-3">
+              <div class="sparkle-badge w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8e5ec7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                </svg>
+              </div>
+              <textarea
+                id="hero-prompt-input"
+                rows="2"
+                placeholder="My friends are all freelancers with no dental..."
+                class="w-full bg-transparent text-sm text-ink placeholder-[#8396a3] resize-none focus:outline-none leading-relaxed"
+              ></textarea>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-[11px] text-[#758a97]">Instant circle &amp; tier matcher</span>
+              <button id="hero-send-btn" aria-label="Build my care mix" class="w-8 h-8 rounded-full flex items-center justify-center text-tealbrand hover:bg-[#f1ecff] transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button class="chip-btn text-left text-xs text-muted bg-[#f7f9fb] border border-line rounded-full px-3.5 py-2 font-medium" data-prompt="Every freelancer I know is one dental or MRI bill away from panic">
+              Freelancer dental &amp; MRI panic
+            </button>
+            <button class="chip-btn text-left text-xs text-muted bg-[#f7f9fb] border border-line rounded-full px-3.5 py-2 font-medium" data-prompt="I want to back chronic prescriptions, biologics, and insulin cutoffs">
+              Chronic Rx &amp; insulin cutoffs
+            </button>
+            <button class="chip-btn text-left text-xs text-muted bg-[#f7f9fb] border border-line rounded-full px-3.5 py-2 font-medium" data-prompt="My friends are all gig workers facing out-of-network ER deductibles">
+              Gig worker ER deductibles
+            </button>
+          </div>
+
+          <button id="hero-make-mix-btn" class="cta-pill w-full py-3 rounded-full font-semibold text-sm shadow-sm">
+            Match my care pool
+          </button>
+
+          <!-- Generated Mix Result -->
+          <div id="hero-mix-result" class="hidden mt-4 rounded-2xl bg-[#f8f5ff] border border-[#dcd2f9] p-4 fade-in">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-tealbrand">Recommended Mix</div>
+                <div id="hero-mix-title" class="text-base font-bold text-ink"></div>
+              </div>
+              <span id="hero-mix-cost" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-[#d8cdf7] text-tealbrand shrink-0"></span>
+            </div>
+            <p id="hero-mix-desc" class="text-xs text-muted leading-relaxed mb-3"></p>
+            <div class="flex items-center justify-between text-[11px] text-muted mb-3 px-3 py-2 rounded-xl bg-white border border-line">
+              <span>Circle: <strong id="hero-mix-circle" class="text-ink"></strong></span>
+              <span>Split: <strong class="text-tealbrand">80% Nat / 20% Circle</strong></span>
+            </div>
+            <button id="hero-prefill-waitlist-btn" class="w-full py-2.5 rounded-full care-grad-bg text-white font-semibold text-xs hover:opacity-95 transition shadow-xs">
+              Pledge This Mix to the Pilot Waitlist &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4 PROTOCOL RULES ===================== -->
+  <section id="rules" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="max-w-2xl mb-10">
+      <div class="text-xs font-bold uppercase tracking-widest text-tealbrand mb-2">How CarePool Works</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-3">Built to stop fraud, popularity contests, and pool drains.</h2>
+      <p class="text-sm sm:text-base text-muted">Traditional crowdfunding rewards whoever goes viral. CarePool replaces emotional appeals with four transparent rules.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-white border border-line p-5 shadow-xs">
+        <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1.5">Rule 1 &bull; Zero Cash-App Fraud</div>
+        <h3 class="text-lg font-bold text-ink mb-2">Direct-to-Provider Settlement Only</h3>
+        <p class="text-sm text-muted leading-relaxed">Funds never touch personal bank accounts, Venmo, or CashApp. Grants disburse strictly to verified institutional billing portals like EPIC MyChart, Quest, or hospital pay links.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-line p-5 shadow-xs">
+        <div class="text-xs font-bold text-tealbrand uppercase tracking-wider mb-1.5">Rule 2 &bull; Shared + Local</div>
+        <h3 class="text-lg font-bold text-ink mb-2">Automatic 80 / 20 Vault Split</h3>
+        <p class="text-sm text-muted leading-relaxed">80% of every contribution fortifies the Shared National Emergency Vault for surge crises, while 20% stays earmarked for your Affinity Circle (Creators, Chronic Care, or Gig Workers).</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-line p-5 shadow-xs">
+        <div class="text-xs font-bold text-carepurple uppercase tracking-wider mb-1.5">Rule 3 &bull; Objective Math</div>
+        <h3 class="text-lg font-bold text-ink mb-2">0–100 Triage + Zero-Knowledge Privacy</h3>
+        <p class="text-sm text-muted leading-relaxed">AI redacts legal names, SSNs, and raw ICD-10 diagnoses before a claim enters the queue. Claims rank strictly by 45% clinical urgency, 35% financial strain, and 20% cap efficiency.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-line p-5 shadow-xs">
+        <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1.5">Rule 4 &bull; Solvency Guard</div>
+        <h3 class="text-lg font-bold text-ink mb-2">Whale-Bill Cap Protection</h3>
+        <p class="text-sm text-muted leading-relaxed">Every payout cycle enforces a per-claim cap (default $500). One massive $40,000 surgical bill can never wipe out the pool for dozens of members facing urgent Rx or dental cutoffs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTERACTIVE DEMO SANDBOX ===================== -->
+  <section id="sandbox" class="border-y border-line bg-mist">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-tealbrand mb-2">Interactive Prototype</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Test the Triage Engine &amp; ZK Redaction</h2>
+        </div>
+        <div class="inline-flex p-1 rounded-full bg-white border border-line self-start shadow-xs">
+          <button id="demo-tab-triage" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-tealbrand text-white transition">Triage &amp; Payouts</button>
+          <button id="demo-tab-zk" class="px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-ink transition">ZK Bill Redaction</button>
+        </div>
+      </div>
+
+      <!-- DEMO PANEL A: TRIAGE -->
+      <div id="demo-panel-triage" class="grid grid-cols-1 lg:grid-cols-12 gap-6 fade-in">
+        <!-- Controls Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl bg-white border border-line p-5 shadow-xs">
+            <div class="flex items-end justify-between mb-3">
+              <div>
+                <div class="text-xs text-muted">Simulated Mutual-Aid Vault</div>
+                <div id="demo-vault-balance" class="text-3xl font-extrabold text-ink">$4,250.00</div>
+              </div>
+              <button id="demo-reset-btn" class="text-xs px-3 py-1 rounded-full bg-surface2 border border-line text-muted hover:text-ink transition">Reset</button>
+            </div>
+
+            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-surface2 mb-2">
+              <div class="h-full bg-tealbrand" style="width: 80%"></div>
+              <div class="h-full care-grad-bg" style="width: 20%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-muted mb-5">
+              <span>80% National: <strong id="demo-nat-amt" class="text-ink">$3,400</strong></span>
+              <span>20% Circles: <strong id="demo-cir-amt" class="text-ink">$850</strong></span>
+            </div>
+
+            <div class="rounded-xl bg-[#f7f9fb] border border-line p-3.5 mb-4">
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-muted font-medium">Rule 4 Per-Claim Cap</span>
+                <span id="demo-cap-label" class="font-bold text-tealbrand">$500 / cycle</span>
+              </div>
+              <input id="demo-cap-slider" type="range" min="250" max="1000" step="50" value="500" class="w-full cursor-pointer" />
+            </div>
+
+            <button id="demo-run-payout" class="cta-pill w-full py-3 rounded-full font-semibold text-sm mb-2.5 shadow-sm">
+              Run Payout Cycle
+            </button>
+            <button id="demo-add-whale" class="w-full py-2.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-xs font-semibold hover:bg-amber-100 transition">
+              + Stress-Test $4,200 Whale Bill
+            </button>
+          </div>
+
+          <!-- Mini Ledger -->
+          <div class="rounded-2xl bg-white border border-line p-4 shadow-xs">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-bold text-ink">Direct Settlement Feed</span>
+              <span class="text-[11px] font-medium text-emerald-700">Base L2 Mock</span>
+            </div>
+            <div id="demo-ledger" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Queue Column -->
+        <div class="lg:col-span-7 space-y-3" id="demo-claims-list"></div>
+      </div>
+
+      <!-- DEMO PANEL B: ZK REDACTION -->
+      <div id="demo-panel-zk" class="hidden fade-in">
+        <div class="rounded-2xl bg-white border border-line p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex flex-wrap gap-2">
+              <button data-zk="biologic" class="zk-preset-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-tealbrand text-white">Biologics Rx ($1,280)</button>
+              <button data-zk="dental" class="zk-preset-btn px-3.5 py-2 rounded-full text-xs font-medium bg-surface2 border border-line text-muted hover:text-ink">Emergency Dental ($750)</button>
+              <button data-zk="mri" class="zk-preset-btn px-3.5 py-2 rounded-full text-xs font-medium bg-surface2 border border-line text-muted hover:text-ink">Urgent Spine MRI ($920)</button>
+            </div>
+            <button id="zk-toggle-mode" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#f4f0ff] border border-[#d8cdf7] text-tealbrand hover:bg-[#eae2ff] transition">
+              Highlight Raw PII Stripped
+            </button>
+          </div>
+
+          <div id="zk-card-content" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MEMBERSHIP TIERS ===================== -->
+  <section id="tiers" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="max-w-2xl mb-10">
+      <div class="text-xs font-bold uppercase tracking-widest text-tealbrand mb-2">Voluntary Mutual-Aid Tiers</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-3">Accessible at $5/month. Waived during hardship.</h2>
+      <p class="text-sm sm:text-base text-muted">Pick the tier you'd realistically join in our closed pilot. Zero payment is collected today.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="tiers-grid"></div>
+  </section>
+
+  <!-- ===================== PILOT WAITLIST & PLEDGE VALIDATOR ===================== -->
+  <section id="waitlist" class="border-t border-line bg-mist">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+      <div class="rounded-3xl bg-white border border-line p-6 sm:p-8 shadow-xl shadow-slate-900/5">
+        <div class="text-center mb-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f4f0ff] border border-[#d8cdf7] text-xs font-semibold text-tealbrand mb-3">
+            Closed Pilot &bull; <span id="waitlist-count-badge">14</span> Founding Pledges
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-2">Test the concept with us.</h2>
+          <p class="text-sm text-muted max-w-lg mx-auto">No credit card required. Tell us which tier and circle you'd join so we know which community pool to launch first.</p>
+        </div>
+
+        <form id="waitlist-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1.5">Email or Handle</label>
+              <input id="wl-contact" type="text" required placeholder="you@email.com or @handle" class="w-full rounded-xl bg-[#f7f9fb] border border-line px-3.5 py-2.5 text-sm text-ink placeholder-[#8396a3] focus:outline-none focus:border-tealbrand" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1.5">Affinity Circle</label>
+              <select id="wl-circle" class="w-full rounded-xl bg-[#f7f9fb] border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-tealbrand">
+                <option value="Creators & Freelancers">Creators &amp; Freelancers</option>
+                <option value="Chronic Care Network">Chronic Care Network</option>
+                <option value="Gig & Service Workers">Gig &amp; Service Workers</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink mb-1.5">Which tier would you pledge for the pilot?</label>
+            <div class="grid grid-cols-3 gap-2" id="wl-tier-picker">
+              <button type="button" data-wltier="$0/mo Hardship" class="wl-tier-btn py-2.5 px-2 rounded-xl border border-line bg-[#f7f9fb] text-xs font-medium text-muted hover:border-tealbrand transition">
+                $0 Hardship
+              </button>
+              <button type="button" data-wltier="$5/mo Member" class="wl-tier-btn py-2.5 px-2 rounded-xl border border-tealbrand bg-[#f1ebff] text-xs font-semibold text-tealbrand transition">
+                $5/mo Member
+              </button>
+              <button type="button" data-wltier="$25/mo Patron" class="wl-tier-btn py-2.5 px-2 rounded-xl border border-line bg-[#f7f9fb] text-xs font-medium text-muted hover:border-tealbrand transition">
+                $25/mo Patron
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink mb-1.5">What medical cost or coverage gap worries you most? (Optional)</label>
+            <input id="wl-note" type="text" placeholder="e.g. emergency dental, biologic copays, out-of-network ER..." class="w-full rounded-xl bg-[#f7f9fb] border border-line px-3.5 py-2.5 text-sm text-ink placeholder-[#8396a3] focus:outline-none focus:border-tealbrand" />
+          </div>
+
+          <button type="submit" class="cta-pill w-full py-3.5 rounded-full font-semibold text-sm sm:text-base shadow-sm">
+            Reserve My Pilot Spot (Free Pledge)
+          </button>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="waitlist-success" class="hidden text-center py-4 fade-in">
+          <div class="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-xl font-bold">✓</div>
+          <h3 class="text-xl font-bold text-ink mb-1">You're on the CarePool Pilot List!</h3>
+          <p id="waitlist-success-summary" class="text-sm text-muted mb-5"></p>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button id="copy-pitch-btn" class="px-4 py-2 rounded-full bg-[#f4f0ff] border border-[#d8cdf7] text-xs font-semibold text-tealbrand hover:bg-[#eae2ff] transition">
+              Copy Share Blurb
+            </button>
+            <button id="add-another-btn" class="px-4 py-2 rounded-full border border-line text-xs text-muted hover:text-ink transition">
+              Add Another Entry
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-line bg-white py-8 px-4 sm:px-6 text-xs text-muted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+        <span class="font-bold text-ink">CarePool Protocol</span>
+        <span>&bull;</span>
+        <span>Voluntary mutual-aid concept (not a licensed insurance product)</span>
+        <span>&bull;</span>
+        <span>Built by eno</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="export-csv-btn" class="px-3.5 py-1.5 rounded-full bg-surface2 border border-line text-ink font-medium hover:border-tealbrand transition">
+          Export Local Waitlist CSV
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===================== DATA & TRIAGE MATH =====================
+    const TIERS = [
+      { id: 'card-usdc', label: '$5/mo Member', name: 'Card-to-USDC Direct', cost: '$5 / mo', badge: 'Popular', desc: 'Debit or credit auto-converted into Base L2 USDC. Zero crypto setup required.' },
+      { id: 'base-l2', label: '$5/mo Member', name: 'Direct Base L2 USDC', cost: '$5 / mo', badge: 'Zero Fees', desc: 'Self-custody micro-deposit on Base L2 with public cryptographic settlement proof.' },
+      { id: 'sweat-equity', label: '$0/mo Hardship', name: 'Hardship Sweat-Equity', cost: '$0 / mo', badge: 'Crisis Support', desc: 'Monetary dues waived during financial distress. Contribute bill-fighting tips instead.' },
+      { id: 'pure-supporter', label: '$25/mo Patron', name: 'Pure Supporter Patron', cost: '$25 / mo', badge: '5x Multiplier', desc: 'Subsidizes five sweat-equity member accounts every cycle with full transparency.' }
+    ];
+
+    const ZK_SAMPLES = {
+      biologic: {
+        title: 'Specialty Rx / Biologics ($1,280)',
+        urgency: '48hr Critical',
+        portal: 'EPIC-MYCHART-55291',
+        raw: { patient: 'Jane E. Gallagher', ssn: '419-82-6184', icd10: 'M05.79 - Rheumatoid arthritis, multiple sites', provider: 'University Specialty Infusion Center' },
+        redacted: { patient: 'J*** G******** [ZK-REDACTED]', ssn: '***-**-**** [STRIPPED]', category: 'Specialty Biologics (ICD-10 Stripped)', proof: 'zkSNARK-ED25519#8F4A2C' }
+      },
+      dental: {
+        title: 'Emergency Dental Surgery ($750)',
+        urgency: '48hr Critical',
+        portal: 'DENTAL-CONNECT-9941',
+        raw: { patient: 'Marcus T. Bennett', ssn: '204-55-3392', icd10: 'K04.7 - Periapical abscess without sinus', provider: 'Northwest Emergency Dental Surgery' },
+        redacted: { patient: 'M***** B****** [ZK-REDACTED]', ssn: '***-**-**** [STRIPPED]', category: 'Dental / Oral Maxillofacial (ICD-10 Stripped)', proof: 'zkSNARK-ED25519#3C91E0' }
+      },
+      mri: {
+        title: 'Diagnostic Lumbar MRI ($920)',
+        urgency: 'High',
+        portal: 'RAD-PAY-4402',
+        raw: { patient: 'Elena Rostova', ssn: '581-14-8120', icd10: 'M54.16 - Radiculopathy, lumbar region', provider: 'Metropolitan Imaging Partners' },
+        redacted: { patient: 'E**** R****** [ZK-REDACTED]', ssn: '***-**-**** [STRIPPED]', category: 'Diagnostic Imaging (ICD-10 Stripped)', proof: 'zkSNARK-ED25519#A710B9' }
+      }
+    };
+
+    function calcTriage(bill, income, urgency, cap = 500) {
+      const u = urgency === '48hr Critical' ? 100 : urgency === 'High' ? 65 : 30;
+      const ratio = bill / Math.max(100, income);
+      const s = ratio >= 1 ? 100 : ratio <= 0.05 ? Math.round(ratio * 200) : Math.min(100, Math.round(Math.pow(ratio, 0.7) * 100));
+      const e = Math.round(Math.min(1, cap / Math.max(1, bill)) * 100);
+      return Math.min(100, Math.max(1, Math.round(u * 0.45 + s * 0.35 + e * 0.20)));
+    }
+
+    function makeSeedClaims(cap = 500) {
+      const list = [
+        { id: 'c1', handle: '@AuraSpark', circle: 'Chronic Care Network', cat: 'Specialty Rx / Biologics', portal: 'EPIC-MYCHART-55291', bill: 1280, paid: 30, income: 2100, urgency: '48hr Critical', status: 'QUEUED' },
+        { id: 'c2', handle: '@StudioFreelancer', circle: 'Creators & Freelancers', cat: 'Diagnostic Imaging (MRI)', portal: 'RAD-CONNECT-8821', bill: 640, paid: 15, income: 1450, urgency: '48hr Critical', status: 'QUEUED' },
+        { id: 'c3', handle: '@CourierShift', circle: 'Gig & Service Workers', cat: 'Dental / Oral Surgery', portal: 'DENTAL-PAY-33190', bill: 890, paid: 150, income: 1950, urgency: 'High', status: 'PARTIAL' },
+        { id: 'c4', handle: '@CodeAndCraft', circle: 'Creators & Freelancers', cat: 'Mental Health Crisis Co-Pay', portal: 'HOPE-HEALTH-1204', bill: 1100, paid: 0, income: 2800, urgency: 'High', status: 'QUEUED' }
+      ];
+      return list.map(c => ({ ...c, score: calcTriage(Math.max(1, c.bill - c.paid), c.income, c.urgency, cap) }))
+                 .sort((a, b) => b.score - a.score);
+    }
+
+    // ===================== STATE =====================
+    const state = {
+      vault: 4250,
+      cap: 500,
+      claims: makeSeedClaims(500),
+      ledger: [
+        { handle: '@EchoNurse', portal: 'QUEST-LAB-44910', amt: 420, hash: '0x39a1...8fc2' },
+        { handle: '@VectorBard', portal: 'KAISER-PAY-9931', amt: 500, hash: '0x88c4...11ea' }
+      ],
+      zkKey: 'biologic',
+      zkRaw: false,
+      selectedWaitlistTier: '$5/mo Member',
+      matchedMix: null,
+      waitlistEntries: []
+    };
+
+    try {
+      const saved = localStorage.getItem('carepool_pilot_waitlist');
+      if (saved) state.waitlistEntries = JSON.parse(saved);
+    } catch (_) {}
+
+    function showToast(title, sub = '') {
+      const c = document.getElementById('toast-container');
+      const d = document.createElement('div');
+      d.className = 'pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md border border-[#d8cdf7] px-4 py-3 shadow-lg fade-in';
+      d.innerHTML = `<div class="text-xs font-bold text-ink">${title}</div>${sub ? `<div class="text-[11px] text-muted mt-0.5">${sub}</div>` : ''}`;
+      c.appendChild(d);
+      setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity 0.25s'; setTimeout(() => d.remove(), 260); }, 3200);
+    }
+
+    // ===================== RENDERERS =====================
+    function renderDemoTriage() {
+      const nat = Math.round(state.vault * 0.8);
+      const cir = Math.round(state.vault * 0.2);
+      document.getElementById('demo-vault-balance').textContent = `$${state.vault.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('demo-nat-amt').textContent = `$${nat.toLocaleString()}`;
+      document.getElementById('demo-cir-amt').textContent = `$${cir.toLocaleString()}`;
+      document.getElementById('demo-cap-label').textContent = `$${state.cap} / cycle`;
+      document.getElementById('demo-cap-slider').value = state.cap;
+
+      document.getElementById('demo-claims-list').innerHTML = state.claims.map(c => {
+        const unpaid = Math.max(0, c.bill - c.paid);
+        const pct = Math.min(100, Math.round((c.paid / Math.max(1, c.bill)) * 100));
+        const settled = c.status === 'SETTLED';
+        const badge = c.urgency === '48hr Critical'
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : 'bg-amber-50 text-amber-800 border-amber-200';
+        return `
+          <div class="rounded-2xl bg-white border ${settled ? 'border-emerald-300 bg-emerald-50/30' : 'border-line'} p-4 shadow-xs">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-bold text-ink">${c.handle}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badge}">${c.urgency}</span>
+                  ${settled ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">SETTLED</span>' : ''}
+                </div>
+                <div class="text-xs text-muted mt-0.5">${c.cat} &bull; <span class="text-tealbrand font-medium">${c.circle}</span></div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-lg font-extrabold ${settled ? 'text-emerald-600' : 'text-tealbrand'} leading-none">${settled ? '✓' : c.score}</div>
+                <div class="text-[10px] text-[#758a97]">Score</div>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#edf1f4] overflow-hidden mb-1.5">
+              <div class="h-full ${settled ? 'bg-emerald-500' : 'care-grad-bg'} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-muted">
+              <span class="font-mono text-[#6e828f]">${c.portal}</span>
+              <span>Funded <strong class="text-ink">$${c.paid}</strong> / $${c.bill} ${unpaid > 0 ? `($${unpaid} left)` : ''}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('demo-ledger').innerHTML = state.ledger.slice(0, 4).map(l => `
+        <div class="flex items-center justify-between text-xs bg-[#f7f9fb] border border-line rounded-xl px-3 py-2">
+          <div class="truncate pr-2">
+            <span class="font-semibold text-ink">${l.handle}</span>
+            <span class="text-muted font-mono"> &rarr; ${l.portal}</span>
+          </div>
+          <span class="font-bold text-emerald-700 shrink-0">+$${l.amt}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderZkDemo() {
+      const s = ZK_SAMPLES[state.zkKey];
+      document.querySelectorAll('.zk-preset-btn').forEach(btn => {
+        const active = btn.dataset.zk === state.zkKey;
+        btn.className = active
+          ? 'zk-preset-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-tealbrand text-white transition'
+          : 'zk-preset-btn px-3.5 py-2 rounded-full text-xs font-medium bg-surface2 border border-line text-muted hover:text-ink transition';
+      });
+      document.getElementById('zk-toggle-mode').textContent = state.zkRaw ? 'Back to Side-by-Side' : 'Highlight Raw PII Stripped';
+
+      document.getElementById('zk-card-content').innerHTML = `
+        <div class="rounded-2xl bg-[#fdf7f8] border ${state.zkRaw ? 'border-rose-400 ring-2 ring-rose-100' : 'border-rose-200'} p-4 font-mono text-xs space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Private Source Denial (Never Leaves Device)</div>
+          <div><span class="text-muted">Patient:</span> <span class="text-ink font-semibold">${s.raw.patient}</span></div>
+          <div><span class="text-muted">SSN:</span> <span class="text-rose-700 font-semibold">${s.raw.ssn}</span></div>
+          <div><span class="text-muted">ICD-10:</span> <span class="text-amber-800">${s.raw.icd10}</span></div>
+          <div><span class="text-muted">Provider:</span> <span class="text-ink">${s.raw.provider}</span></div>
+        </div>
+        <div class="rounded-2xl bg-[#f4fbf7] border border-emerald-200 p-4 font-mono text-xs space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Public ZK-Verified Claim Payload</div>
+          <div><span class="text-muted">Patient:</span> <span class="text-emerald-700 font-semibold">${s.redacted.patient}</span></div>
+          <div><span class="text-muted">SSN:</span> <span class="text-emerald-700 font-semibold">${s.redacted.ssn}</span></div>
+          <div><span class="text-muted">Category:</span> <span class="text-tealbrand font-semibold">${s.redacted.category}</span></div>
+          <div><span class="text-muted">Direct Portal:</span> <span class="text-ink">${s.portal}</span></div>
+          <div><span class="text-muted">ZK Proof:</span> <span class="text-carepurple font-semibold">${s.redacted.proof}</span></div>
+        </div>
+      `;
+    }
+
+    function renderTiers() {
+      document.getElementById('tiers-grid').innerHTML = TIERS.map(t => `
+        <div class="rounded-2xl bg-white border ${t.id === 'card-usdc' ? 'border-tealbrand ring-1 ring-tealbrand/15 shadow-md' : 'border-line shadow-xs'} p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#f4f0ff] text-tealbrand">${t.badge}</span>
+            <span class="text-sm font-extrabold text-ink">${t.cost}</span>
+          </div>
+          <h3 class="text-base font-bold text-ink mb-2">${t.name}</h3>
+          <p class="text-xs text-muted leading-relaxed mb-5 flex-1">${t.desc}</p>
+          <button data-select-tier="${t.label}" class="tier-pick-btn w-full py-2.5 rounded-full border border-line bg-[#f7f9fb] text-xs font-semibold text-ink hover:border-tealbrand hover:bg-[#f4f0ff] hover:text-tealbrand transition">
+            Pledge This Tier
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderWaitlistCount() {
+      document.getElementById('waitlist-count-badge').textContent = 14 + state.waitlistEntries.length;
+    }
+
+    function setWaitlistTier(tierLabel) {
+      state.selectedWaitlistTier = tierLabel;
+      document.querySelectorAll('.wl-tier-btn').forEach(btn => {
+        const active = btn.dataset.wltier === tierLabel;
+        btn.className = active
+          ? 'wl-tier-btn py-2.5 px-2 rounded-xl border border-tealbrand bg-[#f1ebff] text-xs font-semibold text-tealbrand transition'
+          : 'wl-tier-btn py-2.5 px-2 rounded-xl border border-line bg-[#f7f9fb] text-xs font-medium text-muted hover:border-tealbrand transition';
+      });
+    }
+
+    // ===================== HERO MIX MATCHER =====================
+    function runHeroMatcher(raw) {
+      const q = (raw || '').toLowerCase();
+      let title = 'Community Health Assurance Mix';
+      let circle = 'Creators & Freelancers';
+      let tier = '$5/mo Member';
+      let desc = 'Routes 80% to the National Emergency Vault and 20% to your matched circle with $500 whale-bill protection.';
+
+      if (q.includes('insulin') || q.includes('rx') || q.includes('biologic') || q.includes('chronic')) {
+        title = 'Chronic Rx & Biologics Lifeline Mix';
+        circle = 'Chronic Care Network';
+        desc = 'Prioritizes 48hr prescription cutoffs and step-therapy denials with direct pharmacy/infusion portal settlement.';
+      } else if (q.includes('gig') || q.includes('er') || q.includes('deductible') || q.includes('driver')) {
+        title = 'Gig & Service ER Buffer Mix';
+        circle = 'Gig & Service Workers';
+        desc = 'Built for out-of-network emergency room copays and sudden urgent procedures without traditional benefits.';
+      } else if (q.includes('freelance') || q.includes('dental') || q.includes('mri') || q.includes('creator')) {
+        title = 'Freelancer Dental & Imaging Shield';
+        circle = 'Creators & Freelancers';
+        desc = 'Covers emergency dental extractions, diagnostic scans, and crisis copays with zero waiting periods.';
+      }
+      if (q.includes('broke') || q.includes('hardship') || q.includes('free') || q.includes('$0')) tier = '$0/mo Hardship';
+      else if (q.includes('patron') || q.includes('sponsor')) tier = '$25/mo Patron';
+
+      state.matchedMix = { title, circle, tier, desc, prompt: raw };
+      document.getElementById('hero-mix-title').textContent = title;
+      document.getElementById('hero-mix-cost').textContent = tier;
+      document.getElementById('hero-mix-desc').textContent = desc;
+      document.getElementById('hero-mix-circle').textContent = circle;
+      document.getElementById('hero-mix-result').classList.remove('hidden');
+    }
+
+    // ===================== EVENT WIRING =====================
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.prompt;
+        document.getElementById('hero-prompt-input').value = p;
+        runHeroMatcher(p);
+      });
+    });
+    document.getElementById('hero-send-btn').addEventListener('click', () => {
+      runHeroMatcher(document.getElementById('hero-prompt-input').value.trim() || 'Freelancer dental and emergency care');
+    });
+    document.getElementById('hero-make-mix-btn').addEventListener('click', () => {
+      runHeroMatcher(document.getElementById('hero-prompt-input').value.trim() || 'Freelancer dental and emergency care');
+    });
+    document.getElementById('hero-prefill-waitlist-btn').addEventListener('click', () => {
+      if (state.matchedMix) {
+        document.getElementById('wl-circle').value = state.matchedMix.circle;
+        setWaitlistTier(state.matchedMix.tier);
+        if (state.matchedMix.prompt) document.getElementById('wl-note').value = state.matchedMix.prompt;
+      }
+      document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('wl-contact').focus();
+    });
+
+    // Demo Tabs
+    document.getElementById('demo-tab-triage').addEventListener('click', () => {
+      document.getElementById('demo-panel-triage').classList.remove('hidden');
+      document.getElementById('demo-panel-zk').classList.add('hidden');
+      document.getElementById('demo-tab-triage').className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-tealbrand text-white transition';
+      document.getElementById('demo-tab-zk').className = 'px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-ink transition';
+    });
+    document.getElementById('demo-tab-zk').addEventListener('click', () => {
+      document.getElementById('demo-panel-triage').classList.add('hidden');
+      document.getElementById('demo-panel-zk').classList.remove('hidden');
+      document.getElementById('demo-tab-zk').className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-tealbrand text-white transition';
+      document.getElementById('demo-tab-triage').className = 'px-4 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-ink transition';
+      renderZkDemo();
+    });
+
+    // Demo Triage Actions
+    document.getElementById('demo-cap-slider').addEventListener('input', (e) => {
+      state.cap = Number(e.target.value);
+      state.claims = state.claims.map(c => c.status === 'SETTLED' ? c : { ...c, score: calcTriage(Math.max(1, c.bill - c.paid), c.income, c.urgency, state.cap) })
+                                 .sort((a, b) => b.score - a.score);
+      renderDemoTriage();
+    });
+
+    document.getElementById('demo-run-payout').addEventListener('click', () => {
+      if (state.vault <= 0) {
+        showToast('Vault Empty', 'Hit Reset to run another simulated cycle.');
+        return;
+      }
+      let rem = state.vault;
+      let total = 0;
+      const newLed = [];
+      state.claims = [...state.claims].sort((a, b) => b.score - a.score).map(c => {
+        if (c.status === 'SETTLED') return c;
+        const unpaid = Math.max(0, c.bill - c.paid);
+        if (unpaid <= 0 || rem <= 0) return c;
+        const grant = Math.min(unpaid, state.cap, rem);
+        rem -= grant;
+        total += grant;
+        const newPaid = c.paid + grant;
+        const left = Math.max(0, c.bill - newPaid);
+        const status = left === 0 ? 'SETTLED' : 'PARTIAL';
+        newLed.push({ handle: c.handle, portal: c.portal, amt: grant, hash: `0x7b4a...${Math.floor(1000 + Math.random() * 9000).toString(16)}` });
+        return { ...c, paid: newPaid, status, score: status === 'SETTLED' ? 0 : calcTriage(left, c.income, c.urgency, state.cap) };
+      }).sort((a, b) => b.score - a.score);
+
+      state.vault = Math.round(rem * 100) / 100;
+      state.ledger = [...newLed, ...state.ledger];
+      showToast(`Disbursed $${total.toLocaleString()} Direct-to-Provider`, `Every claim respected the $${state.cap} whale-bill cap.`);
+      renderDemoTriage();
+    });
+
+    document.getElementById('demo-add-whale').addEventListener('click', () => {
+      state.claims.unshift({
+        id: `w-${Date.now()}`, handle: '@OperativeSoul', circle: 'Gig & Service Workers',
+        cat: 'Whale Stress Test: Surgical ER', portal: 'KAISER-SURG-9901',
+        bill: 4200, paid: 0, income: 1800, urgency: 'High', status: 'QUEUED',
+        score: calcTriage(4200, 1800, 'High', state.cap)
+      });
+      state.claims.sort((a, b) => b.score - a.score);
+      showToast('$4,200 Whale Bill Added', `Run a payout cycle to see Rule 4 cap it at $${state.cap}.`);
+      renderDemoTriage();
+    });
+
+    document.getElementById('demo-reset-btn').addEventListener('click', () => {
+      state.vault = 4250;
+      state.cap = 500;
+      state.claims = makeSeedClaims(500);
+      state.ledger = [
+        { handle: '@EchoNurse', portal: 'QUEST-LAB-44910', amt: 420, hash: '0x39a1...8fc2' },
+        { handle: '@VectorBard', portal: 'KAISER-PAY-9931', amt: 500, hash: '0x88c4...11ea' }
+      ];
+      renderDemoTriage();
+      showToast('Demo Reset', 'Vault restored to $4,250.');
+    });
+
+    // ZK Presets
+    document.querySelectorAll('.zk-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.zkKey = btn.dataset.zk;
+        renderZkDemo();
+      });
+    });
+    document.getElementById('zk-toggle-mode').addEventListener('click', () => {
+      state.zkRaw = !state.zkRaw;
+      renderZkDemo();
+    });
+
+    // Tier Buttons
+    document.getElementById('tiers-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tier-pick-btn');
+      if (!btn) return;
+      setWaitlistTier(btn.dataset.selectTier);
+      document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('wl-contact').focus();
+    });
+
+    // Waitlist Tier Picker
+    document.getElementById('wl-tier-picker').addEventListener('click', (e) => {
+      const btn = e.target.closest('.wl-tier-btn');
+      if (!btn) return;
+      setWaitlistTier(btn.dataset.wltier);
+    });
+
+    // Waitlist Submit
+    document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contact = document.getElementById('wl-contact').value.trim();
+      const circle = document.getElementById('wl-circle').value;
+      const note = document.getElementById('wl-note').value.trim();
+      if (!contact) return;
+
+      const entry = {
+        timestamp: new Date().toISOString(),
+        contact,
+        circle,
+        tier: state.selectedWaitlistTier,
+        note
+      };
+      state.waitlistEntries.push(entry);
+      try { localStorage.setItem('carepool_pilot_waitlist', JSON.stringify(state.waitlistEntries)); } catch (_) {}
+
+      document.getElementById('waitlist-form').classList.add('hidden');
+      document.getElementById('waitlist-success').classList.remove('hidden');
+      document.getElementById('waitlist-success-summary').textContent =
+        `Recorded ${contact} for ${circle} (${state.selectedWaitlistTier}). We'll reach out once the first 25-member pilot circle opens.`;
+      renderWaitlistCount();
+      showToast('Pilot Spot Reserved!', `Logged under ${circle}.`);
+    });
+
+    document.getElementById('add-another-btn').addEventListener('click', () => {
+      document.getElementById('wl-contact').value = '';
+      document.getElementById('wl-note').value = '';
+      document.getElementById('waitlist-success').classList.add('hidden');
+      document.getElementById('waitlist-form').classList.remove('hidden');
+    });
+
+    document.getElementById('copy-pitch-btn').addEventListener('click', () => {
+      const text = 'Checking out CarePool Protocol: a $5/mo mutual-aid health assurance pool with AI Zero-Knowledge redaction and direct-to-hospital portal payouts (not insurance).';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied Share Blurb', 'Ready to paste in group chats or socials.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied Share Blurb'); } catch (_) {}
+      ta.remove();
+    }
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      if (!state.waitlistEntries.length) {
+        showToast('No Local Entries Yet', 'Submit a test pledge above to preview CSV export.');
+        return;
+      }
+      const header = 'timestamp,contact,circle,tier,note\n';
+      const rows = state.waitlistEntries.map(r =>
+        [r.timestamp, r.contact, r.circle, r.tier, r.note].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')
+      ).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'carepool-pilot-waitlist.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported CSV', `${state.waitlistEntries.length} waitlist pledge(s) downloaded.`);
+    });
+
+    // Init
+    renderTiers();
+    renderDemoTriage();
+    renderZkDemo();
+    renderWaitlistCount();
+  </script>
+</body>
+</html>
